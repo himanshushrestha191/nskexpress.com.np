@@ -1,0 +1,81 @@
+:root {
+    font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #102238;
+    background: #edf4f7;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    --ink: #102238;
+    --muted: #657487;
+    --line: rgba(21, 50, 75, 0.1);
+    --surface: rgba(255, 255, 255, 0.82);
+    --surface-solid: #ffffff;
+    --accent: #f26d3d;
+    --accent-dark: #c74e29;
+    --navy: #10283f;
+    --shadow: 0 20px 60px rgba(32, 64, 84, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    min-height: 100%;
+    background: #edf4f7;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 8% 10%, rgba(255, 255, 255, 0.9), transparent 24rem),
+        radial-gradient(circle at 94% 16%, rgba(107, 181, 200, 0.14), transparent 28rem),
+        linear-gradient(145deg, #f5f8f7 0%, #edf4f7 52%, #eef2f1 100%);
+    transition: background 700ms ease;
+}
+
+html[data-weather="rain"] body,
+html[data-weather="storm"] body {
+    background:
+        radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.68), transparent 26rem),
+        linear-gradient(145deg, #e8eef0 0%, #dce7eb 55%, #edf2f2 100%);
+}
+
+html[data-weather="night"] body,
+html[data-weather="night-cloud"] body {
+    background:
+        radial-gradient(circle at 88% 10%, rgba(118, 147, 180, 0.22), transparent 24rem),
+        linear-gradient(145deg, #e8eef3 0%, #edf3f4 55%, #f4f6f2 100%);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    color: inherit;
+}
+
+a {
+    color: inherit;
+}
+
+::selection {
+    color: #fff;
+    background: var(--accent);
+}
+
+:focus-visible {
+    outline: 3px solid rgba(242, 109, 61, 0.34);
+    outline-offset: 3px;
+}
