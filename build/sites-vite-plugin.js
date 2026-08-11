@@ -17,6 +17,12 @@ export function sites() {
     return {
         name: "skycast-sites",
         apply: "build",
+        transformIndexHtml(html) {
+            const siteOrigin = process.env.GITHUB_ACTIONS
+                ? "https://himanshushrestha191.github.io/weatherapp"
+                : "__SITE_ORIGIN__";
+            return html.replaceAll("__SITE_ORIGIN__", siteOrigin);
+        },
         configResolved(config) {
             root = config.root;
         },
