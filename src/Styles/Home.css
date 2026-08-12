@@ -23,9 +23,34 @@
     z-index: 20;
     margin-bottom: 22px;
     display: grid;
-    grid-template-columns: minmax(280px, 1fr) auto auto;
+    grid-template-columns: auto minmax(280px, 1fr) auto auto;
     align-items: center;
     gap: 10px;
+}
+
+.city-picker {
+    min-width: 210px;
+    display: grid;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.city-picker select {
+    height: 48px;
+    padding: 0 38px 0 14px;
+    border: 1px solid rgba(21, 49, 70, 0.1);
+    border-radius: 14px;
+    color: var(--navy);
+    background: rgba(255, 255, 255, 0.8);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .location-search {
@@ -1532,6 +1557,11 @@
 
     .weather-toolbar {
         grid-template-columns: 1fr auto;
+    }
+
+    .city-picker {
+        grid-column: 1 / -1;
+        width: 100%;
     }
 
     .location-search {

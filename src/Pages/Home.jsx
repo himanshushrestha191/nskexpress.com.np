@@ -9,6 +9,15 @@ const DEFAULT_LOCATION = {
     country: "Nepal",
 };
 
+const CITY_OPTIONS = [
+    DEFAULT_LOCATION,
+    { latitude: 51.5072, longitude: -0.1276, name: "London", admin1: "England", country: "United Kingdom" },
+    { latitude: 40.7128, longitude: -74.006, name: "New York", admin1: "New York", country: "United States" },
+    { latitude: 35.6762, longitude: 139.6503, name: "Tokyo", admin1: "Tokyo", country: "Japan" },
+    { latitude: -33.8688, longitude: 151.2093, name: "Sydney", admin1: "New South Wales", country: "Australia" },
+    { latitude: 25.2048, longitude: 55.2708, name: "Dubai", admin1: "Dubai", country: "United Arab Emirates" },
+];
+
 const WEATHER_CODES = {
     0: ["Clear sky", "clear"],
     1: ["Mostly clear", "partly"],
@@ -220,6 +229,11 @@ function Home() {
         if (suggestions[0]) selectLocation(suggestions[0]);
     };
 
+    const handleCityChange = (event) => {
+        const nextLocation = CITY_OPTIONS.find((city) => city.name === event.target.value);
+        if (nextLocation) setLocation(nextLocation);
+    };
+
     const useCurrentLocation = () => {
         if (!navigator.geolocation) {
             setError("Location services aren’t supported here. Search for your city instead.");
@@ -311,6 +325,15 @@ function Home() {
     return (
         <main className="weather-page">
             <section className="weather-toolbar" aria-label="Weather controls">
+                <label className="city-picker">
+                    <span>City</span>
+                    <select value={CITY_OPTIONS.some((city) => city.name === location.name) ? location.name : ""} onChange={handleCityChange}>
+                        {!CITY_OPTIONS.some((city) => city.name === location.name) && <option value="">Current search</option>}
+                        {CITY_OPTIONS.map((city) => (
+                            <option key={city.name} value={city.name}>{city.name}, {city.country}</option>
+                        ))}
+                    </select>
+                </label>
                 <form className="location-search" onSubmit={handleSearchSubmit} role="search">
                     <span className="search-glyph" aria-hidden="true" />
                     <input

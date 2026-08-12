@@ -1,16 +1,39 @@
-# React + Vite
+# Skycast Weather App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Skycast is a responsive, client-side React weather application. It uses React Router for the Home, About, and Contact views; Open-Meteo for current and forecast weather; and browser Local Storage to remember the selected temperature unit.
 
-Currently, two official plugins are available:
+## API choice
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The app uses the public [Open-Meteo Forecast API](https://open-meteo.com/en/docs) and its geocoding endpoint. Open-Meteo supplies JSON weather data without requiring an API key, which makes classroom setup simple. The homepage requests temperature, humidity, conditions, wind, visibility, precipitation, UV, sunrise, sunset, hourly data, and a seven-day forecast.
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+Open the local URL printed by Vite. To create and inspect a production build, run:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm run build
+npm run preview
+```
+
+## Environment variables
+
+No API key or `.env` file is required for the current Open-Meteo integration.
+
+## Main features
+
+- Three routes: `/`, `/about`, and `/contact`
+- Shared navigation with React Router `NavLink`
+- Six-city controlled selector plus city search and device location
+- Asynchronous weather fetching with loading, refresh, and error states
+- Celsius/Fahrenheit preference stored under `skycast-unit`
+- Accessible contact form with paired labels and inputs
+- Responsive layouts for desktop, tablet, and mobile screens
+
+## Public repository
+
+https://github.com/himanshushrestha191/weatherapp
