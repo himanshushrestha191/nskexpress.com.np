@@ -1,7 +1,8 @@
-import { ArrowRight, ArrowUpRight, BadgeCheck, Box, Check, ChevronRight, CircleCheck, Headphones, MapPin, MessageCircle, Play, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Check, ChevronRight, CircleCheck, Headphones, MapPin, MessageCircle, Play, ShieldCheck, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { rates, services } from "../data";
 import GallerySlider from "../Components/GallerySlider";
+import TransportScene from "../Components/TransportScene";
 
 const strengths = [
     ["Competitive pricing", "Clear options for the route, speed and cargo type you need.", BadgeCheck],
@@ -19,7 +20,7 @@ export default function Home() {
         <main>
             <section className="hero-section overflow-hidden">
                 <div className="hero-orb hero-orb--one" aria-hidden="true" /><div className="hero-orb hero-orb--two" aria-hidden="true" />
-                <div className="site-container relative z-10 grid min-h-[calc(100svh-110px)] items-center gap-10 py-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-14 lg:py-16">
+                <div className="site-container relative z-10 grid items-center gap-9 py-11 sm:py-14 lg:grid-cols-[.88fr_1.12fr] lg:gap-12 lg:py-16">
                     <div className="max-w-xl" data-reveal>
                         <div className="inline-flex items-center gap-2 rounded-full border border-brand-red/15 bg-red-50 px-3 py-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-red sm:text-xs"><Sparkles size={14} /> China <span>⇄</span> Nepal <span>⇄</span> Europe</div>
                         <h1 className="hero-title mt-6 text-brand-navy">Your cargo,<br /><span className="text-brand-red">moved with certainty.</span></h1>
@@ -32,14 +33,7 @@ export default function Home() {
                             <span className="trust-tick"><Check size={14} /> Direct support</span><span className="trust-tick"><Check size={14} /> Clear rates</span><span className="trust-tick"><Check size={14} /> End-to-end care</span>
                         </div>
                     </div>
-                    <div className="relative" data-reveal>
-                        <div className="hero-media">
-                            <img src="/assets/nsk-corridor-cover.jpg" alt="NSK Express China, Nepal and Europe logistics services by ship, truck, rail and air" fetchPriority="high" />
-                            <div className="hero-media__fade" />
-                            <div className="hero-media__label"><span className="grid h-10 w-10 place-items-center rounded-full bg-white text-brand-red shadow-lg"><Box size={19} /></span><span><strong className="block text-sm text-brand-navy">Complete logistics care</strong><small className="text-[11px] text-slate-500">From supplier to final delivery</small></span></div>
-                        </div>
-                        <div className="absolute -bottom-4 -right-2 hidden rounded-2xl border border-white/60 bg-white/90 px-5 py-4 shadow-2xl backdrop-blur sm:block lg:-right-5"><p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">Fast air option</p><p className="mt-1 font-display text-xl font-extrabold text-brand-navy">3–5 days</p></div>
-                    </div>
+                    <div data-reveal><TransportScene /></div>
                 </div>
             </section>
 
