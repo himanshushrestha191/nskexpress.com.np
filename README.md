@@ -1,10 +1,6 @@
-# Skycast Weather App
+# NSK Express Website
 
-Skycast is a responsive, client-side React weather application. It uses React Router for the Home, About, and Contact views; Open-Meteo for current and forecast weather; and browser Local Storage to remember the selected temperature unit.
-
-## API choice
-
-The app uses the public [Open-Meteo Forecast API](https://open-meteo.com/en/docs) and its geocoding endpoint. Open-Meteo supplies JSON weather data without requiring an API key, which makes classroom setup simple. The homepage requests temperature, humidity, conditions, wind, visibility, precipitation, UV, sunrise, sunset, hourly data, and a seven-day forecast.
+A polished, responsive logistics website for NSK Express Pvt. Ltd. It presents the company, freight services, China–Nepal–Europe transport network, indicative shipping rates, contact details, social links, campaign video and operational photo gallery.
 
 ## Run locally
 
@@ -13,27 +9,22 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. To create and inspect a production build, run:
+Open the local URL printed by Vite. To create and inspect the production build, run:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Environment variables
-
-No API key or `.env` file is required for the current Open-Meteo integration.
-
 ## Main features
 
-- Three routes: `/`, `/about`, and `/contact`
-- Shared navigation with React Router `NavLink`
-- Six-city controlled selector plus city search and device location
-- Asynchronous weather fetching with loading, refresh, and error states
-- Celsius/Fahrenheit preference stored under `skycast-unit`
-- Accessible contact form with paired labels and inputs
-- Responsive layouts for desktop, tablet, and mobile screens
+- Home, Services, Rates, About and Contact pages
+- Photorealistic animated air, rail and road transport models
+- China–Nepal–Europe corridor imagery and a three-second gallery slider
+- Embedded company video and Facebook/WhatsApp contact actions
+- Accessible navigation, forms, keyboard controls and reduced-motion support
+- Responsive layouts for phones, tablets, laptops and large displays
 
-## Public repository
+## Technology
 
-https://github.com/himanshushrestha191/weatherapp
+React, Vite, Tailwind CSS, custom CSS animation and JavaScript.
