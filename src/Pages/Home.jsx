@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, BadgeCheck, Box, Check, ChevronRight, CircleCheck, Headphones, MapPin, MessageCircle, Play, ShieldCheck, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { rates, services } from "../data";
+import GallerySlider from "../Components/GallerySlider";
 
 const strengths = [
     ["Competitive pricing", "Clear options for the route, speed and cargo type you need.", BadgeCheck],
@@ -44,11 +45,18 @@ export default function Home() {
 
             <section className="bg-brand-navy py-5 text-white"><div className="site-container flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-white/55"><CircleCheck size={17} className="text-brand-red" /> One team. Every route. Every detail.</p><div className="flex items-center gap-3 text-sm font-bold sm:gap-6"><span>China</span><ChevronRight size={15} className="text-brand-red" /><span>Nepal</span><ChevronRight size={15} className="text-brand-red" /><span>Europe</span></div></div></section>
 
+            <section className="section-space bg-brand-navy pt-10 sm:pt-14">
+                <div className="site-container">
+                    <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between" data-reveal><div><p className="eyebrow text-white/50">Inside the network</p><h2 className="mt-3 max-w-3xl font-display text-3xl font-extrabold tracking-[-0.05em] text-white sm:text-5xl">Moving trade forward, one connection at a time.</h2></div><p className="max-w-sm text-sm leading-7 text-white/55">A closer look at the routes, terminals and teams behind dependable international cargo movement.</p></div>
+                    <GallerySlider />
+                </div>
+            </section>
+
             <section className="section-space bg-white">
                 <div className="site-container">
                     <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between"><SectionTitle eyebrow="Everything under one roof" title="Logistics built around your business." body="Choose one service or let NSK coordinate the whole journey—from sourcing and documentation to final delivery." /><Link className="text-link" to="/services">View all services <ArrowUpRight size={16} /></Link></div>
                     <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                        {services.map(({ title, short, icon: Icon }, index) => <article className="service-card group" data-reveal key={title} style={{ "--delay": `${index * 55}ms` }}><div className="service-icon"><Icon size={22} strokeWidth={1.8} /></div><p className="mt-7 text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-red">{short}</p><h3 className="mt-2 font-display text-xl font-extrabold tracking-[-0.04em] text-brand-navy">{title}</h3><ChevronRight className="mt-6 text-slate-300 transition group-hover:translate-x-1 group-hover:text-brand-red" size={18} /></article>)}
+                        {services.slice(0, 8).map(({ title, short, icon: Icon }, index) => <article className="service-card group" data-reveal key={title} style={{ "--delay": `${index * 55}ms` }}><div className="service-icon"><Icon size={22} strokeWidth={1.8} /></div><p className="mt-7 text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-red">{short}</p><h3 className="mt-2 font-display text-xl font-extrabold tracking-[-0.04em] text-brand-navy">{title}</h3><ChevronRight className="mt-6 text-slate-300 transition group-hover:translate-x-1 group-hover:text-brand-red" size={18} /></article>)}
                     </div>
                 </div>
             </section>
@@ -63,10 +71,14 @@ export default function Home() {
                 </div>
             </section>
 
-            <section className="section-space bg-brand-navy text-white">
-                <div className="site-container grid items-center gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
-                    <div><SectionTitle light eyebrow="See NSK in motion" title="Real logistics. Real movement." body="Watch the company Reel to see how NSK connects products, markets and businesses across borders." /><div className="mt-8 grid gap-4 sm:grid-cols-2">{["Air, sea, road and rail options", "Customs and document support", "China sourcing assistance", "Door-to-door coordination"].map((item) => <p className="flex items-center gap-3 text-sm text-white/70" key={item}><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white/10 text-brand-red"><Check size={13} /></span>{item}</p>)}</div><a className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-white hover:text-brand-red" href="https://www.facebook.com/reel/4291426594441066/" target="_blank" rel="noreferrer"><Play size={16} fill="currentColor" /> Open on Facebook <ArrowUpRight size={15} /></a></div>
-                    <div className="video-shell" data-reveal><iframe title="NSK Express company video on Facebook" src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F4291426594441066%2F&show_text=false&width=267&t=0" width="267" height="476" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen loading="lazy" /></div>
+            <section className="section-space video-story-section text-white">
+                <div className="site-container">
+                    <div className="grid items-end gap-7 lg:grid-cols-[1fr_.7fr]"><SectionTitle light eyebrow="See NSK in motion" title="Real logistics. Real movement." body="Watch how NSK connects products, markets and businesses through practical logistics support." /><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">{["Multimodal freight options", "Support from sourcing to delivery", "Customs and document assistance"].map((item) => <p className="flex items-center gap-3 text-sm text-white/70" key={item}><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white/10 text-brand-red"><Check size={13} /></span>{item}</p>)}</div></div>
+                    <div className="video-shell mt-9" data-reveal>
+                        <video controls playsInline preload="metadata" poster="/assets/nsk-corridor-cover.jpg" aria-label="NSK Express company logistics video"><source src="/assets/nsk-express-story.mp4" type="video/mp4" />Your browser does not support embedded video.</video>
+                        <div className="video-badge"><span className="video-badge__pulse" /> NSK Express · Company story</div>
+                    </div>
+                    <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><p className="text-xs leading-6 text-white/45">Use the player controls for sound, playback and full-screen viewing.</p><a className="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-brand-red" href="https://www.facebook.com/share/1BB2e9kNHw/?mibextid=wwXIfr" target="_blank" rel="noreferrer"><Play size={16} fill="currentColor" /> Follow NSK Express on Facebook <ArrowUpRight size={15} /></a></div>
                 </div>
             </section>
 

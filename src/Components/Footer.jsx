@@ -33,7 +33,7 @@ export default function Footer() {
                 <div className="flex flex-col gap-5 pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
                     <p>© {new Date().getFullYear()} NSK Express Logistics Pvt Ltd. All rights reserved.</p>
                     <div className="flex items-center gap-3">
-                        <a className="social-button" href="https://www.facebook.com/nskexpress" target="_blank" rel="noreferrer" aria-label="NSK Express on Facebook"><Globe2 size={16} /></a>
+                        <a className="social-button" href="https://www.facebook.com/share/1BB2e9kNHw/?mibextid=wwXIfr" target="_blank" rel="noreferrer" aria-label="NSK Express on Facebook"><Globe2 size={16} /></a>
                         <a className="social-button" href="https://www.instagram.com/nskexpress" target="_blank" rel="noreferrer" aria-label="NSK Express on Instagram"><Camera size={16} /></a>
                         <a className="inline-flex items-center gap-1 font-semibold text-white/70 hover:text-white" href="https://nskexpress.com.np" target="_blank" rel="noreferrer">nskexpress.com.np <ArrowUpRight size={13} /></a>
                     </div>
