@@ -1,22 +1,13 @@
-import "../Styles/Home.css";
+import { ArrowUpRight, CheckCircle2, Globe2, Handshake, ShieldCheck, Target } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function About() {
     return (
-        <main className="content-page">
-            <section className="content-hero">
-                <p className="eyebrow">About Skycast</p>
-                <h1>Weather that helps you decide what to do next.</h1>
-                <p>Skycast turns live forecast data into a calm, readable view of the hours and days ahead—without ads, noise, or a login.</p>
-            </section>
-            <section className="value-grid">
-                <article><span>01</span><h2>Live conditions</h2><p>Current observations and forecasts refresh directly from global weather models.</p></article>
-                <article><span>02</span><h2>Useful context</h2><p>Rain timing, feels-like temperature, UV, wind, and visibility are surfaced when they matter.</p></article>
-                <article><span>03</span><h2>Built for anywhere</h2><p>Search locations worldwide, use your device location, and switch between Celsius and Fahrenheit.</p></article>
-            </section>
-            <section className="source-note">
-                <div className="source-orbit" aria-hidden="true"><span /></div>
-                <div><p className="eyebrow">The data</p><h2>Transparent by design</h2><p>Forecasts are provided by Open-Meteo and can change as new observations become available. Always follow official local guidance during severe weather.</p></div>
-            </section>
+        <main>
+            <section className="page-hero"><div className="site-container grid items-center gap-10 py-16 lg:grid-cols-[1fr_.8fr] lg:py-24"><div data-reveal><p className="eyebrow">About NSK Express</p><h1 className="page-title mt-5 text-brand-navy">Trade moves on trust. <span className="text-brand-red">So do we.</span></h1><p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">NSK Express Logistics Pvt Ltd helps businesses move cargo between China, Nepal and Europe with practical freight options and direct, responsible support.</p></div><div className="mx-auto w-full max-w-sm" data-reveal><div className="rounded-[32px] border border-slate-200 bg-white p-6 shadow-xl shadow-blue-950/10"><img className="aspect-square w-full rounded-full object-cover" src="/assets/nsk-logo.jpg" alt="NSK Express Logistics Pvt Ltd company logo" /></div></div></div></section>
+            <section className="section-space bg-white"><div className="site-container grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20"><div data-reveal><p className="eyebrow">Our promise</p><h2 className="section-title mt-4 text-brand-navy">Your trust.<br /><span className="text-brand-red">Our responsibility.</span></h2></div><div className="space-y-6 text-base leading-8 text-slate-600" data-reveal><p>International logistics can feel complicated: multiple transport modes, customs documents, changing rates and important deadlines. NSK exists to make that journey easier to understand and easier to manage.</p><p>Our team coordinates cargo shipping, sourcing, customs support and delivery around your priorities. Whether you need the speed of air freight, the value of sea freight or a practical road and rail solution, you get one clear point of contact.</p><div className="grid gap-3 pt-3 sm:grid-cols-2">{["Fast, responsive communication", "Practical freight options", "Careful cargo coordination", "Business-focused support"].map((item) => <p className="flex items-center gap-3 text-sm font-semibold text-brand-navy" key={item}><CheckCircle2 size={18} className="text-brand-red" />{item}</p>)}</div></div></div></section>
+            <section className="section-space bg-surface-blue"><div className="site-container"><div className="grid gap-4 md:grid-cols-3">{[[Target, "Our mission", "To make international cargo movement clearer, safer and more dependable for growing businesses."], [Globe2, "Our corridor", "Focused support across the China–Nepal–Europe trade corridor, with Kathmandu at the center."], [Handshake, "Our approach", "Direct communication, responsible handling and long-term customer relationships."]].map(([Icon, title, body]) => <article className="feature-card" data-reveal key={title}><div className="service-icon"><Icon size={23} /></div><h2 className="mt-8 font-display text-2xl font-extrabold text-brand-navy">{title}</h2><p className="mt-4 text-sm leading-7 text-slate-600">{body}</p></article>)}</div></div></section>
+            <section className="section-space bg-brand-navy text-white"><div className="site-container grid items-center gap-10 lg:grid-cols-[1fr_auto]"><div data-reveal><ShieldCheck size={30} className="text-brand-red" /><h2 className="mt-5 max-w-3xl font-display text-3xl font-extrabold tracking-[-0.05em] sm:text-5xl">A logistics partner that treats every shipment like a responsibility.</h2></div><Link className="button-light justify-center" to="/contact">Talk to our team <ArrowUpRight size={18} /></Link></div></section>
         </main>
     );
 }
